@@ -73,20 +73,12 @@ async function pageDashboard(){
 if(!SESSION)return pageLogin();
 const uid=SESSION.user.id;
 const {data:enr}=await sb.from('enrollments').select('*, courses(title,category)').eq('student_id',uid);
-const list=enr||[];
-const avg=list.length?Math.round(list.reduce((a,b)=>a+(b.progress||0),0)/list.length):0;
-return `<div class="dash"><aside class="glass side">
-<a class="active">نمای کلی</a><a href="#/courses">دوره‌ها</a><a href="#/contact">پشتیبانی</a></aside>
-<div><div class="glass card"><div class="panel-head"><h2>سلام ${esc((PROFILE&&PROFILE.full_name)||'دانش‌آموز')} 👋</h2>
-<span class="badge badge-ok">${esc((PROFILE&&PROFILE.grade)||'')}</span></div>
-<div class="grid g3">
-<div class="glass stat"><b>${fa(list.length)}</b><span>دوره ثبت‌نام‌شده</span></div>
-<div class="glass stat"><b>${fa(avg)}%</b><span>میانگین پیشرفت</span></div>
-<div class="glass stat"><b>${fa((PROFILE&&PROFILE.study_hours)||0)}</b><span>ساعت مطالعه</span></div>
-</div></div>
-<div class="glass card mt"><h3>دوره‌های من</h3>
-${list.length?list.map(e=>`<div style="margin-top:14px"><div class="row"><b>${esc(e.courses?e.courses.title:'دوره')}</b><span class="spacer"></span><span class="muted">${fa(e.progress||0)}%</span></div><div class="bar" style="margin-top:6px"><i style="width:${e.progress||0}%"></i></div></div>`).join(''):'<p class="muted mt">هنوز در دوره‌ای ثبت‌نام نکرده‌اید. <a href="#/courses" style="color:#22d3ee">مشاهده دوره‌ها</a></p>'}
-</div></div></div>`;}
+const list=enr||[];const avg=list.length?Math.round(list.reduce((a,b)=>a+(b.progress||0),0)/list.length):0;
+const logs=JSON.parse(localStorage.getItem('yekdarsadia-study-logs')||'[]');const minutes=logs.reduce((a,x)=>a+Number(x.minutes||0),0);
+return `<div class="student-page"><header class="student-topbar glass"><a class="student-brand" href="#/dashboard"><span class="brand-badge">۱٪</span><span><b>یک درصدیا</b><small>پنل دانش‌آموز</small></span></a><div class="student-top-actions"><span class="student-date">امروز، ${fa(new Date().toLocaleDateString('fa-IR'))}</span><button class="icon-btn" title="اعلان‌ها">◌</button><button class="student-avatar">${esc((PROFILE&&PROFILE.full_name||'د')[0])}</button></div></header>
+<div class="student-layout"><aside class="student-sidebar glass"><div class="student-profile"><div class="profile-avatar">${esc((PROFILE&&PROFILE.full_name||'د')[0])}</div><b>${esc((PROFILE&&PROFILE.full_name)||'دانش‌آموز')}</b><span class="muted">${esc((PROFILE&&PROFILE.grade)||'پایه تحصیلی')}</span></div><nav class="student-menu"><a class="active" href="#/dashboard"><span>⌂</span> نمای کلی</a><a href="#/tools"><span>◷</span> زمان مطالعه</a><a href="#/courses"><span>▣</span> دوره‌های من</a><a href="#/contact"><span>?</span> پشتیبانی</a></nav><button class="student-logout" id="studentLogout">خروج از حساب</button></aside>
+<main class="student-main"><section class="dashboard-gap"><p class="eyebrow">داشبورد شخصی تو</p><h1>سلام ${esc((PROFILE&&PROFILE.full_name)||'دانش‌آموز')}، آماده‌ای امروز پیشرفت کنی؟</h1><p class="muted">هر روز یک قدم کوچک؛ همین قدم‌ها تو را به هدف بزرگت نزدیک می‌کنند.</p></section><section class="dashboard-grid"><div class="dashboard-content"><div class="dashboard-stats"><div class="dash-stat glass"><span>دوره‌های ثبت‌نام‌شده</span><b>${fa(list.length)}</b><i>▣</i></div><div class="dash-stat glass"><span>میانگین پیشرفت</span><b>${fa(avg)}٪</b><i>↗</i></div><div class="dash-stat glass"><span>مطالعه امروز</span><b>${fa(minutes)} <small>دقیقه</small></b><i>◷</i></div></div><div class="glass dashboard-panel"><div class="panel-head"><div><h2>ادامه مسیر یادگیری</h2><p class="muted">آخرین دوره‌ها و میزان پیشرفت تو</p></div><a class="btn btn-sm" href="#/courses">همه دوره‌ها</a></div>${list.length?list.map(e=>`<div class="course-progress"><div class="row"><b>${esc(e.courses?e.courses.title:'دوره آموزشی')}</b><span class="spacer"></span><span class="badge badge-info">${fa(e.progress||0)}٪</span></div><div class="bar"><i style="width:${e.progress||0}%"></i></div></div>`).join(''):'<div class="empty-state"><span>✦</span><p>هنوز دوره‌ای شروع نکرده‌ای.</p><a class="btn btn-primary btn-sm" href="#/courses">مشاهده دوره‌ها</a></div>'}</div></div><aside class="dashboard-side"><div class="glass daily-card"><div class="panel-head"><h3>هدف امروز</h3><span class="badge badge-ok">در مسیر</span></div><div class="goal-ring"><strong>${fa(Math.min(100,minutes?Math.round(minutes/180*100):0))}٪</strong><span>تکمیل هدف</span></div><p class="muted center">هدف پیشنهادی: ۱۸۰ دقیقه مطالعه</p><a class="btn btn-primary" href="#/tools">شروع مطالعه</a></div><div class="glass quote-card"><span>“</span><p>موفقیت، جمع تلاش‌های کوچک و مداوم است.</p><small>— مسیر یک درصدی</small></div></aside></section></main></div></div>`;}
+
 
 async function pageAdmin(){
 if(!SESSION)return pageLogin();
@@ -117,6 +109,7 @@ ${es.map(x=>`<tr><td>${esc(x.student_name||'-')}</td><td>${esc(x.courses?x.cours
 </tbody></table></div></div>`;}
 
 function bindPage(h){
+if(h==='dashboard'){const out=$('#studentLogout');if(out)out.onclick=async()=>{await sb.auth.signOut();SESSION=null;PROFILE=null;toast('از حساب خارج شدید');location.hash='#/';};}
 if(h==='tools'){
 const key='yekdarsadia-study-logs';let logs=JSON.parse(localStorage.getItem(key)||'[]');let totalSeconds=25*60,remaining=totalSeconds,running=false,timer=null;
 const display=$('#timerDisplay'),progress=$('#timerProgress'),start=$('#timerStart'),mode=$('#timerMode');const faTime=s=>{const m=Math.floor(s/60),sec=s%60;return fa(String(m).padStart(2,'0'))+':'+fa(String(sec).padStart(2,'0'));};const paint=()=>{display.textContent=faTime(remaining);progress.style.width=((1-remaining/totalSeconds)*100)+'%';};const reset=()=>{clearInterval(timer);running=false;remaining=totalSeconds;start.textContent='شروع تمرکز';mode.textContent='تمرکز';mode.className='badge badge-warn';paint();};
