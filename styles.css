@@ -97,4 +97,6 @@ tbody tr:hover{background:rgba(255,255,255,.04)}
 .mt{margin-top:16px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .spacer{flex:1}
+.timer-display{font-size:clamp(48px,8vw,76px);font-weight:900;letter-spacing:3px;text-align:center;padding:14px 0;background:linear-gradient(135deg,var(--p1),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.timer-card .bar{margin:4px 0 10px}.timer-presets .btn{flex:1}.study-summary{min-height:74px;padding:12px;border-radius:14px;background:rgba(255,255,255,.04)}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding:30px 22px}.hero-art{order:-1}.dash{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:6px}.side a{white-space:nowrap}.nav-links{display:none}}

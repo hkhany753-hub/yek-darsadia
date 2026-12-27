@@ -38,6 +38,7 @@ async function route(){
   try{
     if(h==='home')html=pageHome();
     else if(h==='courses')html=await pageCourses();
+    else if(h==='tools')html=pageTools();
     else if(h==='about')html=pageAbout();
     else if(h==='contact')html=pageContact();
     else if(h==='login')html=pageLogin();

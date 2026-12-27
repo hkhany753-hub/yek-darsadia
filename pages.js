@@ -32,6 +32,11 @@ return `<section class="section"><h2 style="margin-bottom:6px">دوره‌های
 <span class="spacer"></span>
 <button class="btn btn-sm btn-primary" data-enroll="${c.id}">ثبت‌نام در دوره</button></div></div>`).join('')||'<p class="muted">هنوز دوره‌ای ثبت نشده است.</p>'}</div></section>`;}
 
+function pageTools(){return `<section class="section">
+<div class="panel-head"><div><h2>مرکز ابزارهای مطالعه</h2><p class="muted">تمرکزت را بساز، زمانت را ثبت کن و هر روز یک درصد جلوتر برو.</p></div><span class="badge badge-info">ذخیره روی همین دستگاه</span></div>
+<div class="grid g2"><div class="glass card timer-card"><div class="panel-head"><h3>تایمر پومودورو</h3><span id="timerMode" class="badge badge-warn">تمرکز</span></div><div id="timerDisplay" class="timer-display">۲۵:۰۰</div><div class="bar"><i id="timerProgress" style="width:0%"></i></div><div class="row mt"><button class="btn btn-primary" id="timerStart">شروع تمرکز</button><button class="btn" id="timerReset">بازنشانی</button></div><div class="row mt"><button class="btn btn-sm" data-minutes="25">کلاسیک ۲۵</button><button class="btn btn-sm" data-minutes="50">عمیق ۵۰</button><button class="btn btn-sm" data-minutes="90">اسپرینت ۹۰</button></div></div>
+<div class="glass card"><h3>ثبت سریع مطالعه</h3><p class="muted">جلسه امروزت را ثبت کن تا آمار شخصی‌ات را بهتر ببینی.</p><form id="studyLogForm" class="form mt"><div class="grid g2"><div class="field"><label>درس</label><input name="subject" required placeholder="مثلاً زیست‌شناسی"></div><div class="field"><label>دقیقه</label><input name="minutes" type="number" min="1" required placeholder="۴۵"></div></div><div class="field"><label>نوع فعالیت</label><select name="kind"><option>مطالعه</option><option>تست</option><option>مرور</option><option>جمع‌بندی</option></select></div><button class="btn btn-primary" type="submit">ثبت جلسه</button></form><div id="studyLogSummary" class="study-summary mt"></div></div></div></section>`;}
+
 function pageAbout(){return `<section class="section glass card">
 <h2>درباره یک درصدیا</h2>
 <p class="muted mt">آکادمی یک درصدیا از سال ۱۳۹۳ با هدف کمک به دانش‌آموزان کنکوری آغاز به کار کرد. باور ما این است که موفقیت در کنکور نتیجه یک برنامه درست و پیگیری مستمر است، نه فقط ساعت مطالعه زیاد.</p>
@@ -112,6 +117,11 @@ ${es.map(x=>`<tr><td>${esc(x.student_name||'-')}</td><td>${esc(x.courses?x.cours
 </tbody></table></div></div>`;}
 
 function bindPage(h){
+if(h==='tools'){
+const key='yekdarsadia-study-logs';let logs=JSON.parse(localStorage.getItem(key)||'[]');let totalSeconds=25*60,remaining=totalSeconds,running=false,timer=null;
+const display=$('#timerDisplay'),progress=$('#timerProgress'),start=$('#timerStart'),mode=$('#timerMode');const faTime=s=>{const m=Math.floor(s/60),sec=s%60;return fa(String(m).padStart(2,'0'))+':'+fa(String(sec).padStart(2,'0'));};const paint=()=>{display.textContent=faTime(remaining);progress.style.width=((1-remaining/totalSeconds)*100)+'%';};const reset=()=>{clearInterval(timer);running=false;remaining=totalSeconds;start.textContent='شروع تمرکز';mode.textContent='تمرکز';mode.className='badge badge-warn';paint();};
+start.onclick=()=>{if(running){clearInterval(timer);running=false;start.textContent='ادامه تمرکز';return;}running=true;start.textContent='توقف موقت';timer=setInterval(()=>{remaining--;paint();if(remaining<=0){clearInterval(timer);running=false;start.textContent='شروع دوباره';mode.textContent='استراحت';mode.className='badge badge-ok';toast('آفرین! زمان تمرکز تمام شد.','ok');}},1000);};$('#timerReset').onclick=reset;document.querySelectorAll('[data-minutes]').forEach(b=>b.onclick=()=>{totalSeconds=Number(b.dataset.minutes)*60;reset();});paint();
+const summary=$('#studyLogSummary');const renderLogs=()=>{const mins=logs.reduce((a,x)=>a+Number(x.minutes),0);summary.innerHTML=`<div class="row"><b>${fa(logs.length)} جلسه</b><span class="spacer"></span><span class="badge badge-info">${fa(mins)} دقیقه امروز</span></div>${logs.slice(-3).reverse().map(x=>`<p class="muted mt">${esc(x.subject)} — ${fa(x.minutes)} دقیقه · ${esc(x.kind)}</p>`).join('')}`;};renderLogs();$('#studyLogForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);logs.push({subject:f.get('subject'),minutes:f.get('minutes'),kind:f.get('kind'),at:Date.now()});localStorage.setItem(key,JSON.stringify(logs));e.target.reset();renderLogs();toast('جلسه مطالعه ثبت شد','ok');};}
 const lf=$('#loginForm');
 if(lf)lf.onsubmit=async ev=>{ev.preventDefault();const f=new FormData(lf);
 const b=lf.querySelector('button');b.disabled=true;b.textContent='در حال ورود…';
@@ -136,7 +146,7 @@ if(!SESSION){toast('برای ثبت‌نام ابتدا وارد شوید','err'
 const cid=btn.dataset.enroll;btn.disabled=true;
 const {error}=await sb.from('enrollments').insert({student_id:SESSION.user.id,course_id:cid,student_name:(PROFILE&&PROFILE.full_name)||SESSION.user.email,progress:0});
 if(error){toast('ثبت‌نام انجام نشد: '+error.message,'err');btn.disabled=false;return;}
-toast('در دوره ثبت‌نام شدید','ok');btn.textContent='ثبت‌نام شد ✓';};
+toast('در دوره ثبت‌نام شدید','ok');btn.textContent='ثبت‌نام شد ✓';});
 const ac=$('#addCourseBtn');
 if(ac)ac.onclick=()=>{openModal('دوره جدید',`<form class="form" id="courseForm">
 <div class="field"><label>عنوان دوره</label><input name="title" required></div>
