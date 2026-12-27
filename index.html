@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>یک درصدیا | آکادمی کنکور</title>
+<meta name="description" content="آکادمی یک درصدیا - آموزش تخصصی کنکور، پنل دانش‌آموز و پنل مدیریت" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div class="bg-orbs"><span></span><span></span><span></span></div>
+
+<header class="nav glass">
+  <a class="brand" href="#/">
+    <span class="brand-badge">۱٪</span>
+    <span class="brand-text">یک درصدیا<small>آکادمی کنکور</small></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#/" data-nav="home">خانه</a>
+    <a href="#/courses" data-nav="courses">دوره‌ها</a>
+    <a href="#/about" data-nav="about">درباره ما</a>
+    <a href="#/contact" data-nav="contact">تماس</a>
+  </nav>
+  <div class="nav-actions" id="navActions">
+    <a class="btn btn-ghost" href="#/login">ورود</a>
+    <a class="btn btn-primary" href="#/signup">ثبت‌نام</a>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer glass">
+  <div class="footer-grid">
+    <div>
+      <h4>یک درصدیا</h4>
+      <p>آکادمی تخصصی کنکور؛ مسیر کوتاه‌تر تا رتبه‌ای که می‌خواهی.</p>
+    </div>
+    <div>
+      <h4>دسترسی سریع</h4>
+      <a href="#/courses">دوره‌ها</a>
+      <a href="#/login">ورود دانش‌آموز</a>
+      <a href="#/signup">ثبت‌نام</a>
+    </div>
+    <div>
+      <h4>ارتباط</h4>
+      <p>پشتیبانی: ۰۲۱-۰۰۰۰۰۰۰۰</p>
+      <p>ایمیل: info@yekdarsadia.ir</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© ۱۴۰۵ یک درصدیا — تمامی حقوق محفوظ است.</div>
+</footer>
+
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal-backdrop hidden">
+  <div class="modal glass">
+    <div class="modal-head">
+      <h3 id="modalTitle">عنوان</h3>
+      <button class="icon-btn" id="modalClose">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
