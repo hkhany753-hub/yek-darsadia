@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>یک درصدیا | آکادمی کنکور</title>
-<meta name="description" content="آکادمی یک درصدیا - آموزش تخصصی کنکور، پنل دانش‌آموز و پنل مدیریت" />
+<title>یک درصدیا | ثبت و پیگیری مطالعه</title>
+<meta name="description" content="یک درصدیا - ثبت فعالیت درسی و پیگیری مطالعه دانش‌آموزان" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
@@ -13,16 +13,58 @@
 </head>
 <body>
 <div class="bg-orbs"><span></span><span></span><span></span></div>
+
 <header class="nav glass">
-  <a class="brand" href="#/"><span class="brand-badge">۱٪</span><span class="brand-text">یک درصدیا<small>آکادمی کنکور</small></span></a>
+  <a class="brand" href="#/">
+    <span class="brand-badge">۱٪</span>
+    <span class="brand-text">یک درصدیا<small>آکادمی کنکور</small></span>
+  </a>
   <nav class="nav-links" id="navLinks">
-    <a href="#/" data-nav="home">خانه</a><a href="#/courses" data-nav="courses">دوره‌ها</a><a href="#/tools" data-nav="tools">ابزارها</a><a href="#/about" data-nav="about">درباره ما</a><a href="#/contact" data-nav="contact">تماس</a>
+    <a href="#/" data-nav="home">خانه</a>
+    <a href="#/dashboard" data-nav="dashboard">داشبورد</a>
+    <a href="#/activity" data-nav="activity">ثبت فعالیت</a>
+    <a href="#/tools" data-nav="tools">اتاق مطالعه</a>
+    <a href="#/contact" data-nav="contact">مشاور</a>
   </nav>
-  <div class="nav-actions" id="navActions"><a class="btn btn-ghost" href="#/login">ورود</a><a class="btn btn-primary" href="#/signup">ثبت‌نام</a></div>
+  <div class="nav-actions" id="navActions">
+    <a class="btn btn-ghost" href="#/login">ورود</a>
+    <a class="btn btn-primary" href="#/signup">ثبت‌نام</a>
+  </div>
 </header>
+
 <main id="app"></main>
-<footer class="footer glass"><div class="footer-grid"><div><h4>یک درصدیا</h4><p>آکادمی تخصصی کنکور؛ مسیر کوتاه‌تر تا رتبه‌ای که می‌خواهی.</p></div><div><h4>دسترسی سریع</h4><a href="#/courses">دوره‌ها</a><a href="#/tools">ابزارهای مطالعه</a><a href="#/login">ورود دانش‌آموز</a><a href="#/signup">ثبت‌نام</a></div><div><h4>ارتباط</h4><p>پشتیبانی: ۰۲۱-۰۰۰۰۰۰۰۰</p><p>ایمیل: info@yekdarsadia.ir</p></div></div><div class="footer-bottom">© ۱۴۰۵ یک درصدیا — تمامی حقوق محفوظ است.</div></footer>
-<div id="toast" class="toast"></div><div id="modal" class="modal-backdrop hidden"><div class="modal glass"><div class="modal-head"><h3 id="modalTitle">عنوان</h3><button class="icon-btn" id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
-<script src="pages.js"></script><script src="app.js"></script>
+
+<footer class="footer glass">
+  <div class="footer-grid">
+    <div>
+      <h4>یک درصدیا</h4>
+      <p>ثبت فعالیت درسی، پیگیری مطالعه و ساختن عادت‌های بهتر برای کنکور.</p>
+    </div>
+    <div>
+      <h4>دسترسی سریع</h4>
+      <a href="#/dashboard">داشبورد مطالعه</a>
+      <a href="#/login">ورود دانش‌آموز</a>
+      <a href="#/signup">ثبت‌نام</a>
+    </div>
+    <div>
+      <h4>ارتباط</h4>
+      <p>پشتیبانی: ۰۲۱-۰۰۰۰۰۰۰۰</p>
+      <p>ایمیل: info@yekdarsadia.ir</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© ۱۴۰۵ یک درصدیا — تمامی حقوق محفوظ است.</div>
+</footer>
+
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal-backdrop hidden">
+  <div class="modal glass">
+    <div class="modal-head">
+      <h3 id="modalTitle">عنوان</h3>
+      <button class="icon-btn" id="modalClose">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
 </body>
-</html>
